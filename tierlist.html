@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Piramide Sociale MonteRaverio 2k25</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #000; color: #fff; text-align: center; padding: 20px; position: relative; overflow-x: hidden; }
+  body::before, body::after { content: ''; position: absolute; top: 0; width: 50px; height: 100%; background: linear-gradient(to bottom, #ff4d6d, #8ac926); z-index: 0; }
+  body::after { right: 0; left: auto; }
+  body::before { left: 0; }
+  h1 { margin-bottom: 20px; font-size: 36px; position: relative; z-index: 1; }
+  .tier-container { width: 90%; max-width: 700px; margin: auto; position: relative; z-index: 1; }
+  .tier { padding: 20px; margin: 16px 0; border-radius: 12px; cursor: pointer; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: space-between; transition: transform 0.3s; }
+  .tier img { height: 60px; width: 60px; border-radius: 8px; margin-left: 10px; }
+  .descrizione { display: none; padding: 15px; margin-top: 5px; background: rgba(50,50,50,0.8); border-radius: 10px; font-size: 16px; }
+
+  .vergine-puro { background: #4b0082; }
+  .vergine-puro-hacker { background: #005f73; }
+  .vergine { background: #7f5af0; }
+  .putrido-radicale { background: #b5179e; }
+  .putrido-progressista { background: #ff4d6d; }
+  .non-vergine-sporco { background: #ffb703; color: #000; }
+  .non-vergine { background: #8ac926; color: #000; }
+</style>
+</head>
+<body>
+
+<h1>Piramide Sociale MonteRaverio 2k25</h1>
+
+<div class="tier-container">
+
+  <div class="tier vergine-puro" onclick="toggle('desc_vp', this)">Vergine Puro — Nico 🗿, Pale 🤡, Snor 😶‍🌫️</div>
+  <div id="desc_vp" class="descrizione">Zero o quasi contatti con delle ragazze</div>
+
+  <div class="tier vergine-puro-hacker" onclick="toggle('desc_vph', this)">Vergine Puro Hacker — Simo 🥷</div>
+  <div id="desc_vph" class="descrizione">Puro che ha provato a salire di rango tramite il cheat "Donne Notturne" ma non è riuscito a ciulare.</div>
+
+  <div class="tier vergine" onclick="toggle('desc_v', this)">Vergine — Asto 😬</div>
+  <div id="desc_v" class="descrizione">Si distingue dai puri per un semplice motivo: più occasioni concrete (con prove) per poter ciulare.</div>
+
+  <div class="tier putrido-radicale" onclick="toggle('desc_pr', this)">Putrido Radicale — Biso 😏, Corti 🤑</div>
+  <div id="desc_pr" class="descrizione">Persa verginità con Donne Pagate e ciulato solo ed esclusivamente le medesime.</div>
+
+  <div class="tier putrido-progressista" onclick="toggle('desc_pp', this)">Putrido Progressista — Luche 😎</div>
+  <div id="desc_pp" class="descrizione">Sverginato tramite Donne Pagate ma ha ciulato successivamente con Ragazze Normali.</div>
+
+  <div class="tier non-vergine-sporco" onclick="toggle('desc_nvs', this)">Non Vergine (Sporco) — Marchis 🐗, Piro 💀</div>
+  <div id="desc_nvs" class="descrizione">L'ha persa con una Ragazza Normale ma si è sporcato con qualche Donna Pagata.</div>
+
+  <div class="tier non-vergine" onclick="toggle('desc_nv', this)">Non Vergine — Amos 👑, Berry 🐉, Lollo 🐵</div>
+  <div id="desc_nv" class="descrizione">Esempio classico di bravo ragazzo! Persa con una ragazza normale e mai andato a donne pagate.</div>
+
+</div>
+
+<audio id="sound" src="https://www.myinstants.com/media/sounds/oh-hell-nahh.mp3" preload="auto"></audio>
+
+<script>
+function toggle(id, el) {
+  const audio = document.getElementById('sound');
+  audio.pause();
+  audio.currentTime = 0;
+  audio.play().catch(e => console.log('Audio blocked by browser'));
+
+  const desc = document.getElementById(id);
+  const allDesc = document.querySelectorAll('.descrizione');
+  const allTiers = document.querySelectorAll('.tier');
+  allDesc.forEach(d => { if(d !== desc) d.style.display='none'; });
+  allTiers.forEach(t => { if(t!==el) t.style.transform=''; });
+  if(desc.style.display==='block') {
+    desc.style.display='none';
+    el.style.transform='';
+  } else {
+    desc.style.display='block';
+    el.style.transform='scale(1.05) rotate(2deg)';
+  }
+}
+</script>
+
+</body>
+</html>
